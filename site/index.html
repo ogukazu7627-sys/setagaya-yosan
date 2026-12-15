@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>せたがや 予算・決算まる見え</title>
+<meta name="description" content="世田谷区が年度はじめに立てた計画（予算）が、実際にどう実行されたか（決算）を、区のオープンデータから事業1件ずつまでくらべられるようにした非公式の可視化サイトです。雄倉和輝（おぐら かずき）が個人で作っています。">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://yosan.civictech-setagaya.org/">
+<meta name="theme-color" content="#cfeee6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="予算・決算まる見え">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="せたがや 予算・決算まる見え">
+<meta property="og:title" content="せたがや 予算・決算まる見え｜区のお金を、計画と結果の両方から">
+<meta property="og:description" content="世田谷区が年度はじめに立てた計画（予算）と、実際に使った額（決算）を、事業1件ずつまでくらべられる非公式の可視化サイト。区のオープンデータから作っています。">
+<meta property="og:url" content="https://yosan.civictech-setagaya.org/">
+<meta property="og:image" content="https://yosan.civictech-setagaya.org/ogp.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="せたがや 予算・決算まる見え。区のお金を、計画と結果の両方から。">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#app">本文へスキップ</a>
+
+<header class="site-header">
+  <a class="brand" href="#/" aria-label="せたがや 予算・決算まる見え 入口へ">
+    <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M6 17c0-3 3-5 6-5h16c3 0 6 2 6 5l-2 14c-.4 2.6-2.4 4-5 4H13c-2.6 0-4.6-1.4-5-4z" class="fill-accent stroke-ink"/>
+      <path d="M6 17h28" class="stroke-ink"/>
+      <circle cx="16" cy="9" r="3.2" class="fill-surface stroke-ink"/>
+      <circle cx="24" cy="9" r="3.2" class="fill-surface stroke-ink"/>
+      <circle cx="16" cy="24" r="1.5" class="fill-ink"/>
+      <circle cx="24" cy="24" r="1.5" class="fill-ink"/>
+    </svg>
+    <span class="brand-text"><span class="brand-small">せたがや</span><span class="brand-main">予算・決算まる見え</span></span>
+  </a>
+  <div class="ctx">
+    <nav class="year-switch" id="yearSwitch" aria-label="年度の切りかえ"></nav>
+    <select class="year-sel" id="yearSel" aria-label="年度をえらぶ"></select>
+    <nav class="lens-switch" id="lensSwitch" aria-label="見方の切りかえ（予算・決算）"></nav>
+  </div>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="siteNav"><span aria-hidden="true">☰</span> メニュー</button>
+  <nav class="site-nav" id="siteNav" aria-label="メインメニュー">
+    <a href="#/" data-nav="home">ホーム</a>
+    <a href="#/exp" data-nav="exp">つかいみち</a>
+    <a href="#/rev" data-nav="rev">どこから</a>
+    <a href="#/seika" data-nav="seika">成果</a>
+    <a href="#/find" data-nav="find">さがす</a>
+    <a href="#/trend" data-nav="trend">うつりかわり</a>
+    <a href="#/about" data-nav="about">サイトについて</a>
+  </nav>
+</header>
+
+<main id="app" tabindex="-1">
+  <p class="loading">データを読み込んでいます…</p>
+</main>
+
+<footer class="site-footer">
+  <p><strong>非公式サイトです。</strong><span data-author>雄倉和輝（おぐら かずき）</span>が個人で作っています。世田谷区が運営するものではありません。<a href="#/about?jump=guide">作っている人と、案内役のこと</a></p>
+  <p>「計画」は当初予算、「実際」は決算の額です。計画より多い・少ないは、良い・悪いを表すものではありません。正確な内容は、世田谷区の
+    <a href="https://www.city.setagaya.lg.jp/02022/31209.html" target="_blank" rel="noopener">予算書</a>・<a href="https://www.city.setagaya.lg.jp/02003/6217.html" target="_blank" rel="noopener">決算書</a>でご確認ください。</p>
+  <p class="muted">出典: 世田谷区オープンデータ「予算の見える化ボード」「決算見える化ボード」ほか（クリエイティブ・コモンズ 表示 4.0 国際）を加工して作成。</p>
+</footer>
+
+<div id="tooltip" class="tooltip" role="status" aria-live="polite" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
