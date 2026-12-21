@@ -155,7 +155,7 @@ URL は `#/<年度>/[yosan/]<ページ>`。決算のある年度は、`yosan/` �
 
 ## 公開と更新
 
-- リポジトリは非公開の `ogukazu7627-sys/setagaya-yosan`。このフォルダの中身がリポジトリ直下にある。`data/raw/`（区から取ったCSV・PDF）は入れていないので、データを作り直すのは、このフォルダで行う。
+- リポジトリは `ogukazu7627-sys/setagaya-yosan`（2026-12-22 に公開）。このフォルダの中身がリポジトリ直下にある。`data/raw/`（区から取ったCSV・PDF）は入れていないので、データを作り直すのは、このフォルダで行う。
 - Vercel の独立プロジェクトで、`main` への反映がそのまま本番の更新になる。配信するのは `site/` だけ（`vercel.json` の `outputDirectory`、`.vercelignore`）。ドメインは Cloudflare の CNAME（DNS only）で Vercel へ向けている。
 - 手元のこのフォルダが正。更新するときは、リポジトリを作業用の場所に clone し、手元の中身を写す（`rsync -a --delete --exclude .git --exclude data/raw --exclude .build`）→ ブランチで PR → Vercel のプレビューが通るのを見てマージ → 公開サイトの `site/` のファイルが手元と同じかを確かめる。
 - コミットの作成者は `ogukazu7627-sys <272612047+ogukazu7627-sys@users.noreply.github.com>` にする（パソコンの既定の作成者のままだと、Vercel が "Deployment was blocked" で止める）。
